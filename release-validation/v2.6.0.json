@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "2.6.0",
-  "completedUtc": "2026-12-14T03:38:18.2035110Z",
+  "completedUtc": "2026-12-14T03:38:18.203511Z",
   "sourceBaseCommit": "ebbc1e7b11301cc919d9def15ef5b07a7f8f14b5",
   "sourceFileHashEncoding": "UTF-8 without BOM, LF line endings",
   "systemTextJson": "10.0.16",
@@ -107,5 +107,7 @@
     "leaseReleased": true,
     "cachedCatalogueEntryRetained": true,
     "rebooted": false
-  }
+  },
+  "testedCommit": "2c9f0361aa4f9fdc3cee9dd86e850b74f2e89988",
+  "publicationChanges": "The release source adds XML value documentation after the regression run. Runtime code and the dependency graph match the tested commit."
 }

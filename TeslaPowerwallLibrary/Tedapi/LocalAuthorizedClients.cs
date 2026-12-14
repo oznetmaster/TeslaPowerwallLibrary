@@ -19,8 +19,10 @@ public sealed class LocalAuthorizedClients
 		}
 
 	/// <summary>Client records in the order returned by the gateway.</summary>
+	/// <value>A read-only list of authorized clients.</value>
 	public IReadOnlyList<LocalAuthorizedClient> Clients { get; }
 	/// <summary>The gateway's reported line-switch-off permission flag.</summary>
+	/// <value><see langword="true"/> when the gateway permits switching the line off.</value>
 	public bool IsLineSwitchOffEnabled { get; }
 	}
 
@@ -43,26 +45,37 @@ public sealed class LocalAuthorizedClient
 		}
 
 	/// <summary>The full SHA-256 fingerprint of the public key bytes held by the gateway.</summary>
+	/// <value>A lowercase hexadecimal SHA-256 fingerprint, or <see langword="null"/> when the record lacks a public key.</value>
 	public string? Fingerprint { get; }
 	/// <summary>The fingerprint of the key that authorized this client, when reported.</summary>
+	/// <value>A lowercase hexadecimal SHA-256 fingerprint, or <see langword="null"/> when the gateway omits the authorizing key.</value>
 	public string? AuthorizedByFingerprint { get; }
 	/// <summary>Whether the key matches this connection's signing key, when a signing key is known.</summary>
+	/// <value><see langword="true"/> for the current signing key, <see langword="false"/> for a different key, or <see langword="null"/> when either key is unavailable.</value>
 	public bool? MatchesSigningKey { get; }
 	/// <summary>The firmware's client type code.</summary>
+	/// <value>The numeric client type returned by the gateway.</value>
 	public int ClientTypeCode { get; }
 	/// <summary>The firmware's key type code.</summary>
+	/// <value>The numeric key type returned by the gateway.</value>
 	public int KeyTypeCode { get; }
 	/// <summary>The firmware's authorization state code.</summary>
+	/// <value>The numeric authorization state returned by the gateway.</value>
 	public int StateCode { get; }
 	/// <summary>The firmware's verification method code.</summary>
+	/// <value>The numeric verification method returned by the gateway.</value>
 	public int VerificationTypeCode { get; }
 	/// <summary>The firmware's granted role codes.</summary>
+	/// <value>A read-only list of numeric role codes.</value>
 	public IReadOnlyList<int> RoleCodes { get; }
 	/// <summary>The time the gateway reports adding the record, when available.</summary>
+	/// <value>The reported time and offset, or <see langword="null"/> when the timestamp is absent.</value>
 	public DateTimeOffset? AddedAt { get; }
 	/// <summary>The gateway's description for the client, when available.</summary>
+	/// <value>The nonempty description, or <see langword="null"/> when absent.</value>
 	public string? Description { get; }
 	/// <summary>The gateway's identifier for the client, when available.</summary>
+	/// <value>The nonempty identifier, or <see langword="null"/> when absent.</value>
 	public string? Identifier { get; }
 
 	internal static string? FingerprintOf (ByteString key)
