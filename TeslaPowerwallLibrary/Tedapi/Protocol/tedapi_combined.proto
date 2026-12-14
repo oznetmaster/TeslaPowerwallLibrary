@@ -16,6 +16,7 @@ option csharp_namespace = "TeslaPowerwallLibrary.Tedapi.Protocol.Signed";
 package tedapi_combined;
 
 import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
 
 // ===================================================================
 // PART 1: Tesla Signed Message Protocol
@@ -219,12 +220,65 @@ message Tail {
 
 // Error-response fields from the V2026_06 energy-device schema. Unknown fields remain preserved.
 message CommonMessages {
-  ErrorResponse errorResponse = 1;
+  oneof message {
+    ErrorResponse errorResponse = 1;
+    NetworkingStatusRequest networking_status_request = 22;
+    NetworkingStatusResponse networking_status_response = 23;
+  }
 }
 message ErrorResponse { RpcStatus status = 1; }
 message RpcStatus {
   int32 code = 1;
   string message = 2;
+}
+
+// Read-only networking fields from the energy-device schema, as verified in
+// pypowerwall v0.28.1. The Wi-Fi password field is deliberately reserved.
+message NetworkingStatusRequest {}
+
+message NetworkingStatusResponse {
+  WifiStatus wifi_config = 1;
+  NetworkInterface wifi = 2;
+  NetworkInterface eth = 3;
+  NetworkInterface gsm = 4;
+}
+
+message WifiStatus {
+  string ssid = 1;
+  reserved 2;
+  int32 security_type = 3;
+}
+
+message NetworkInterface {
+  bytes mac_address = 1;
+  bool enabled = 2;
+  bool active_route = 3;
+  NetworkIpv4 ipv4_config = 4;
+  NetworkConnectivity connectivity_status = 5;
+  int32 device_state = 6;
+  int32 device_state_reason = 7;
+}
+
+message NetworkIpv4 {
+  reserved 1;
+  bool dhcp_enabled = 2;
+  fixed32 address = 3;
+  fixed32 subnet_mask = 4;
+  fixed32 gateway = 5;
+  repeated fixed32 dns = 6;
+}
+
+message NetworkConnectivity {
+  bool connected_physical = 1;
+  bool connected_internet = 2;
+  bool connected_tesla = 3;
+  NetworkRssi rssi = 4;
+  google.protobuf.Int32Value snr = 5;
+}
+
+message NetworkRssi {
+  sint32 value = 1;
+  google.protobuf.UInt32Value signal_strength_percent = 2;
 }
 
 message ControlEventSchedulingInfo {
@@ -300,7 +354,38 @@ message EnergySiteNetMessages {
 }
 
 message AuthorizationMessages {
-  bytes placeholder = 1;
+  oneof message {
+    RemoveAuthorizedClientRequest remove_authorized_client_request = 3;
+    RemoveAuthorizedClientResponse remove_authorized_client_response = 4;
+    ListAuthorizedClientsRequest list_authorized_clients_request = 5;
+    ListAuthorizedClientsResponse list_authorized_clients_response = 6;
+  }
+}
+
+message RemoveAuthorizedClientRequest {
+  bytes public_key = 1;
+}
+
+message RemoveAuthorizedClientResponse {}
+
+message ListAuthorizedClientsRequest {}
+
+message ListAuthorizedClientsResponse {
+  repeated AuthorizedClientRecord clients = 1;
+  bool enable_line_switch_off = 2;
+}
+
+message AuthorizedClientRecord {
+  int32 type = 1;
+  string description = 2;
+  int32 key_type = 3;
+  bytes public_key = 4;
+  repeated int32 roles = 5;
+  int32 state = 6;
+  int32 verification = 7;
+  google.protobuf.Timestamp added_time = 8;
+  string identifier = 9;
+  bytes authorized_by_public_key = 10;
 }
 
 message GraphQLMessages {

@@ -22,13 +22,13 @@
 		<Product>TeslaPowerwallLibrary</Product>
 		<Copyright>Copyright © 2026 Neil Colvin</Copyright>
 		<AssemblyVersion>2.0.0.0</AssemblyVersion>
-		<FileVersion>2.5.2.0</FileVersion>
+		<FileVersion>2.6.0.0</FileVersion>
 		<PackageId>TeslaPowerwallLibrary</PackageId>
-		<Version>2.5.2</Version>
+		<Version>2.6.0</Version>
 		<!-- Retain AssemblyVersion 2.0.0.0 for existing binary consumers. -->
 		<EnablePackageValidation>true</EnablePackageValidation>
-		<PackageValidationBaselineVersion>2.5.1</PackageValidationBaselineVersion>
-		<PackageReleaseNotes>Preserve working TEDAPI sessions through transient reconnect failures. Coalesce FleetAPI reads and honor Retry-After. Fall back to native gateway uptime and expose configured generator telemetry. See RELEASE-NOTES.md.</PackageReleaseNotes>
+		<PackageValidationBaselineVersion>2.5.2</PackageValidationBaselineVersion>
+		<PackageReleaseNotes>Add local TEDAPI network diagnostics, authorized-client listing and signed revocation. Update System.Text.Json to 10.0.16. See RELEASE-NOTES.md.</PackageReleaseNotes>
 		<Authors>Neil Colvin</Authors>
 		<PackageTags>tesla;powerwall;smart-home;iot;rest;api;nuget</PackageTags>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -87,7 +87,7 @@
 	<ItemGroup>
 		<PackageReference Include="Google.Protobuf" Version="3.35.1" />
 		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
-		<PackageReference Include="System.Text.Json" Version="10.0.12" />
+		<PackageReference Include="System.Text.Json" Version="10.0.16" />
 		<PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
 		<PackageReference Include="YamlDotNet" Version="18.1.0" />
 	</ItemGroup>
@@ -112,7 +112,7 @@
 	<!-- net472-specific packages -->
 	<ItemGroup Condition=" '$(TargetFramework)' == 'net472' ">
 		<PackageReference Include="Hafner.Compatibility.MetaPackage" Version="1.9.0" />
-		<PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.12" />
+		<PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16" />
 		<PackageReference Include="Microsoft.Bcl.HashCode" Version="6.0.0" />
 		<PackageReference Include="Microsoft.Bcl.Memory" Version="10.0.9" />
 		<PackageReference Include="System.Threading.Tasks.Extensions" Version="4.6.3" />

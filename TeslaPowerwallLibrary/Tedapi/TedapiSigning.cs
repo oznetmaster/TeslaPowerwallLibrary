@@ -64,6 +64,11 @@ internal static class TedapiSigning
 		return Der (0x30, Integer (parameters.Modulus!), Integer (parameters.Exponent!));
 		}
 
+	internal static byte[] PublicKeySubjectInfoDer (byte[] pkcs1PublicKey) => Der (0x30,
+		// AlgorithmIdentifier for rsaEncryption, followed by the public key as a bit string.
+		[0x30, 0x0D, 0x06, 0x09, 0x2A, 0x86, 0x48, 0x86, 0xF7, 0x0D, 0x01, 0x01, 0x01, 0x05, 0x00],
+		Der (0x03, [0], pkcs1PublicKey));
+
 	private static byte[] Integer (byte[] value) =>
 		value[0] >= 128 ? Der (0x02, new byte[] { 0 }, value) : Der (0x02, value);
 

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "version": "2.6.0",
+  "completedUtc": "2026-12-14T03:38:18.2035110Z",
+  "sourceBaseCommit": "ebbc1e7b11301cc919d9def15ef5b07a7f8f14b5",
+  "sourceFileHashEncoding": "UTF-8 without BOM, LF line endings",
+  "systemTextJson": "10.0.16",
+  "validatedSourceFiles": [
+    {
+      "path": "TeslaPowerwallLibrary.Login/TeslaPowerwallLibrary.Login.csproj",
+      "sha256": "DEFE22BC564C97253E773D77AB73CA52D8AAC30109C03C8B5A8BCC2D6A97AC1B"
+    },
+    {
+      "path": "TeslaPowerwallLibrary.Tests/TedapiTests.GatewayDiagnostics.cs",
+      "sha256": "ABB2F398F172CD52B53039CBF750B85BA8D896B3D3E0141A7B8523CA8233CB33"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Powerwall.cs",
+      "sha256": "413BC3A2D0BDEEEFEDA0CA5A7758F6D2FB4FD6FD2814ABF87302233A66606D93"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/LocalAuthorizedClients.cs",
+      "sha256": "D03B5B0B066FA81454D98EE6339D61D0BACA16E1807726795CAABCCEC1C3DEB5"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/LocalGatewayDiagnostics.cs",
+      "sha256": "7BE82FFAA843BCF72AE351D7E4FFBDB4A911FD00A29F8A2A1A6E85429F67F325"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/LocalNetworkStatus.cs",
+      "sha256": "0BC678B44F9632F7CA904A509CC87E674A8C82E48FA7DA960595B19A4BDB2065"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/Protocol/tedapi_combined.proto",
+      "sha256": "0F22E0F77D65E0675078CD789F3935B072F5F58E473CF232E7C3444E0E9D3C2C"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/TedapiSigning.cs",
+      "sha256": "4C709857E89B089EBD955541FA052EA785CA5F7A58674E3AD7B7E85A10BFB9EC"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/TeslaPowerwallLibrary.csproj",
+      "sha256": "5E54B8C1E69CA27B7E8C083C3377AE3047B278A8B32492FDA67849A702B3E086"
+    }
+  ],
+  "workstation": [
+    {
+      "framework": "net472",
+      "configuration": "Debug",
+      "passed": 628,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": [
+        "4EDBC1A5ED313346998F9F7A12EB141036FAC11419A204A6B809B993A2FD9828",
+        "0BF1189E17BD9F325A957C2C8131B33377CF11A2E6C7B1F4BC408CF07ED272BB"
+      ]
+    },
+    {
+      "framework": "net10.0",
+      "configuration": "Debug",
+      "passed": 628,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": [
+        "83AE15C57952478372342364DBACE90C5580D51FE7824B795DC314105657BD93",
+        "F7E0FA5C7B14D695CE4831E87D1BE67E9C2C61D7E89B9254648B4ECFF1BEC69D"
+      ]
+    },
+    {
+      "framework": "net472",
+      "configuration": "Release",
+      "passed": 628,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": [
+        "3EB5BF9B539B206BE36FC0DD36D3B3180F691359CD7B504082AC54C060238D82",
+        "F26FB0E173CDC1610C652FFB48B3813CF68EC6B42EBF4A2F8AA1B833634644E7"
+      ]
+    },
+    {
+      "framework": "net10.0",
+      "configuration": "Release",
+      "passed": 628,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": [
+        "01BB00A65F3DBB8A721233405FECF237275A0FA962C5CF479160F59676516C3E",
+        "2153A539C45F09B45BA26734C13412D7B079D3DB2EA8EA653D946043C16AC91D"
+      ]
+    }
+  ],
+  "processor": {
+    "runtime": "Crestron processor Mono",
+    "framework": "net472",
+    "configuration": "Debug",
+    "selectedPassed": 8,
+    "aggregatePassed": 28,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Focused offline regressions using a merged temporary test host and simulated protocol responses",
+    "testReportSha256": "38E49C69F3EE33128321BD638A934BAA04CFC4FF7935BBBD2A03A2278D9AF88A",
+    "testPackageSha256": "0A09E3CF36EB5FD2B584F6614D72405C650477956D9B8216B5CB536F0D73CBBD",
+    "configurationPreserved": true,
+    "pairingsPreserved": true,
+    "temporaryInstanceRemoved": true,
+    "temporaryPackageRemoved": true,
+    "leaseReleased": true,
+    "cachedCatalogueEntryRetained": true,
+    "rebooted": false
+  }
+}

@@ -4,6 +4,14 @@ All notable changes are documented here. This project follows [Semantic Versioni
 
 This changelog records shipped features, fixes, compatibility and runtime dependency changes. See [development and validation history](DEVELOPMENT-HISTORY.md) for tests, CI, build tooling and work not yet released.
 
+## [2.6.0](https://github.com/oznetmaster/TeslaPowerwallLibrary/releases/tag/v2.6.0) — 2026-12-14
+
+- Read Wi-Fi, Ethernet and cellular diagnostics and list the gateway's authorized clients through local TEDAPI.
+- Revoke a client by its full fingerprint over signed LAN with `AllowLocalControl`. Removal resolves the key against a fresh gateway list and protects the current signing key by default.
+- Update System.Text.Json to 10.0.16 in the library and login helper.
+
+See the [release notes](RELEASE-NOTES.md).
+
 ## [2.5.2](https://github.com/oznetmaster/TeslaPowerwallLibrary/releases/tag/v2.5.2) — 2026-11-22
 
 - Preserve the working TEDAPI session when a reconnect fails transiently. Explicit authentication rejection or a confirmed gateway identity mismatch still clears the session and its cached readings.

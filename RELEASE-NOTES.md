@@ -1,3 +1,14 @@
+# TeslaPowerwallLibrary 2.6.0
+
+- Read Wi-Fi, Ethernet and cellular status with `GetLocalNetworkStatusAsync`.
+- Read authorized gateway clients with `GetLocalAuthorizedClientsAsync`.
+- Remove an authorized client with `RemoveLocalAuthorizedClientAsync` over signed local TEDAPI. This requires `AllowLocalControl` and a full key fingerprint. The library checks a fresh client list and protects the current signing key unless removal is explicitly enabled.
+- Update System.Text.Json to 10.0.16 in the library and login helper. The .NET Framework library also uses Microsoft.Bcl.AsyncInterfaces 10.0.16, as required by this JSON version.
+
+NuGet version `2.6.0` uses file version `2.6.0.0` and assembly identity `2.0.0.0`. It targets .NET Framework 4.7.2 and .NET 10 and includes matching portable symbols and companion application bundles. Key removal is covered by simulated gateway responses.
+
+628 offline tests passed per framework and configuration in Debug and Release. Eight focused regressions passed on Crestron processor Mono. [Validation record](https://github.com/oznetmaster/TeslaPowerwallLibrary/blob/v2.6.0/release-validation/v2.6.0.json)
+
 # TeslaPowerwallLibrary 2.5.2
 
 This patch improves local TEDAPI reconnects and telemetry, and reduces duplicate FleetAPI requests.

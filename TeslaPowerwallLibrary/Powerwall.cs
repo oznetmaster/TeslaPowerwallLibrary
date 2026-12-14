@@ -879,6 +879,26 @@ public sealed class Powerwall : IDisposable
 	public Task<LocalProtectionTestStatus?> GetLocalProtectionTestStatusAsync (bool force = false, CancellationToken cancellationToken = default) =>
 		RequireTedapiClient ().GetProtectionTestStatusAsync (force, cancellationToken);
 
+	/// <summary>Reads network diagnostics from the connected local TEDAPI gateway.</summary>
+	/// <param name="cancellationToken">Cancels the read.</param>
+	/// <returns>Reported Wi-Fi, Ethernet and cellular status.</returns>
+	public Task<LocalNetworkStatus> GetLocalNetworkStatusAsync (CancellationToken cancellationToken = default) =>
+		RequireTedapiClient ().GetNetworkStatusAsync (cancellationToken);
+
+	/// <summary>Reads the authorized clients of the connected local TEDAPI gateway.</summary>
+	/// <param name="cancellationToken">Cancels the read.</param>
+	/// <returns>The gateway's current list of paired keys.</returns>
+	public Task<LocalAuthorizedClients> GetLocalAuthorizedClientsAsync (CancellationToken cancellationToken = default) =>
+		RequireTedapiClient ().GetAuthorizedClientsAsync (cancellationToken);
+
+	/// <summary>Revokes one authorized client over signed local TEDAPI with AllowLocalControl enabled.</summary>
+	/// <param name="fingerprint">The full SHA-256 fingerprint listed by the gateway.</param>
+	/// <param name="allowCurrentKey">Opt in to removing the active signing key and closing the local session.</param>
+	/// <param name="cancellationToken">Cancels the operation.</param>
+	/// <returns>True when the gateway confirms removal, or false if no unique matching key exists.</returns>
+	public Task<bool> RemoveLocalAuthorizedClientAsync (string fingerprint, bool allowCurrentKey = false, CancellationToken cancellationToken = default) =>
+		RequireTedapiClient ().RemoveAuthorizedClientAsync (fingerprint, allowCurrentKey, cancellationToken);
+
 	private PowerwallTedapiClient RequireTedapiClient () =>
 		RequireClient () as PowerwallTedapiClient
 			?? throw new PowerwallNotSupportedException ("This operation requires a TEDAPI local connection.");
