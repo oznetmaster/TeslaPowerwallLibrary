@@ -4,6 +4,14 @@ All notable changes are documented here. This project follows [Semantic Versioni
 
 This changelog records shipped features, fixes, compatibility and runtime dependency changes. See [development and validation history](DEVELOPMENT-HISTORY.md) for tests, CI, build tooling and work not yet released.
 
+## [2.6.1](https://github.com/oznetmaster/TeslaPowerwallLibrary/releases/tag/v2.6.1) — 2026-12-22
+
+- When a gateway reports `esCan.bus` as null, request equivalent MSA component signals through the June 2024 query variables. Restore available battery, solar and grid measurements while retaining unknown or ambiguous values as null. Retry a failed supplemental query after five minutes and retain the successful standard response.
+- Accept boolean `ISLAND_GridConnected` values and normalize them to the existing grid-state names. June 2026 vendor-signed query captures remain intact.
+- Update YamlDotNet to 18.1.2 to address [CVE-2026-142212](https://github.com/advisories/GHSA-r5w3-c3gf-w53h).
+
+See the [release notes](RELEASE-NOTES.md).
+
 ## [2.6.0](https://github.com/oznetmaster/TeslaPowerwallLibrary/releases/tag/v2.6.0) — 2026-12-14
 
 - Read Wi-Fi, Ethernet and cellular diagnostics and list the gateway's authorized clients through local TEDAPI.

@@ -28,7 +28,24 @@ public sealed partial class PowerwallTedapiClient
 					{
 					["msaSignals"] = ["SYNC_Uptime", "PINV_EnergyCharged", "PINV_EnergyDischarged", "PINV_LifetimeEnergyCharged", "PINV_LifetimeEnergyDischarged",
 						"PINV_HeatsinkTemp", "PINV_PllFrequency", "PINV_PllLocked", "PINV_Qout", "PINV_ReadyForGridForming", "PINV_HardwareEnableLine", "PINV_PowerLimiter",
-						"THC_State", "SYNC_ExternallyPowered", "SYNC_SiteSwitchEnabled", "POD_available_charge_power", "POD_available_dischg_power"]
+						"THC_State", "SYNC_ExternallyPowered", "SYNC_SiteSwitchEnabled", "POD_available_charge_power", "POD_available_dischg_power", "ISLAND_GridConnected"]
+					},
+				"device_controller_no_bus" => new Dictionary<string, string[]> (StringComparer.Ordinal)
+					{
+					["msaSignals"] =
+						[
+						"PINV_Fout", "PINV_GridState", "PINV_Pnom", "PINV_Pout", "PINV_State", "PINV_VSplit1", "PINV_VSplit2", "PINV_Vout",
+						"POD_nom_energy_remaining", "POD_nom_full_pack_energy", "PVAC_Fout", "PVAC_Pout", "PVAC_State", "PVAC_Vout",
+						"PVAC_VL1Ground", "PVAC_VL2Ground", "PVS_SelfTestState", "PVS_State", "PVS_vLL", "ISLAND_GridState",
+						"PVAC_PVCurrent_A", "PVAC_PVMeasuredVoltage_A", "PVS_StringA_Connected", "PVAC_PVCurrent_B", "PVAC_PVMeasuredVoltage_B", "PVS_StringB_Connected",
+						"PVAC_PVCurrent_C", "PVAC_PVMeasuredVoltage_C", "PVS_StringC_Connected", "PVAC_PVCurrent_D", "PVAC_PVMeasuredVoltage_D", "PVS_StringD_Connected",
+						"ISLAND_VL1N_Main", "ISLAND_FreqL1_Main", "ISLAND_VL1N_Load", "ISLAND_FreqL1_Load", "ISLAND_VL2N_Main", "ISLAND_FreqL2_Main",
+						"ISLAND_VL2N_Load", "ISLAND_FreqL2_Load", "ISLAND_VL3N_Main", "ISLAND_FreqL3_Main", "ISLAND_VL3N_Load", "ISLAND_FreqL3_Load",
+						"METER_X_VL1N", "METER_X_VL2N", "METER_X_VL3N", "METER_X_CTA_I", "METER_X_CTA_InstRealPower", "METER_X_CTA_InstReactivePower",
+						"METER_X_CTB_I", "METER_X_CTB_InstRealPower", "METER_X_CTB_InstReactivePower", "METER_X_CTC_I", "METER_X_CTC_InstRealPower", "METER_X_CTC_InstReactivePower",
+						"METER_Y_VL1N", "METER_Y_VL2N", "METER_Y_VL3N", "METER_Y_CTA_I", "METER_Y_CTA_InstRealPower", "METER_Y_CTA_InstReactivePower",
+						"METER_Y_CTB_I", "METER_Y_CTB_InstRealPower", "METER_Y_CTB_InstReactivePower", "METER_Y_CTC_I", "METER_Y_CTC_InstRealPower", "METER_Y_CTC_InstReactivePower"
+						]
 					},
 				_ => null
 				};

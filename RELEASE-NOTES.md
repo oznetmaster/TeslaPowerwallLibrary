@@ -1,3 +1,13 @@
+# TeslaPowerwallLibrary 2.6.1
+
+Gateway firmware 27.2.0 can return a null `esCan.bus` and report `ISLAND_GridConnected` as a boolean. This patch requests the equivalent MSA component measurements when the bus is unavailable in the June 2024 query. It projects identified battery, inverter, solar string and grid measurements into the existing typed telemetry and vitals contracts. Unreported and ambiguous measurements remain null. A failed supplemental query retains any successful standard read and is retried after five minutes. June 2026 signed query selections are unchanged and can only use the signals they report.
+
+Boolean grid-connection values are normalized to the existing enum names. The associated islanded interpretation is covered by regression fixtures. Firmware 27.2.0 compatibility is exercised with representative synthetic responses.
+
+YamlDotNet is updated to 18.1.2 for [CVE-2026-142212](https://github.com/advisories/GHSA-r5w3-c3gf-w53h). The library continues to target .NET Framework 4.7.2 and .NET 10. Assembly identity remains `2.0.0.0`.
+
+639 offline library tests passed per target and configuration in Debug and Release. The Cake verification also passed 287 companion tests and package/API compatibility checks. Eleven focused processor Mono regressions passed. The fixture-based firmware compatibility check was performed without a live firmware 27.2.0 gateway. [Validation record](https://github.com/oznetmaster/TeslaPowerwallLibrary/blob/v2.6.1/release-validation/v2.6.1.json)
+
 # TeslaPowerwallLibrary 2.6.0
 
 - Read Wi-Fi, Ethernet and cellular status with `GetLocalNetworkStatusAsync`.

@@ -965,6 +965,7 @@ public sealed record LocalGridConnectionBus : LocalBusMessage
 	/// <summary>Firmware-reported utility grid connection state name; null means unreported.</summary>
 	/// <value>Firmware-reported utility grid connection state name; null means unreported.</value>
 	[JsonPropertyName ("ISLAND_GridConnected")]
+	[JsonConverter (typeof (GridConnectionConverter))]
 	public string? GridConnected
 		{
 		get; init;

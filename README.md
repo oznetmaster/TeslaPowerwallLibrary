@@ -1,6 +1,6 @@
 # TeslaPowerwallLibrary
 
-**Version 2.5.2** preserves working TEDAPI sessions during transient reconnect failures, reduces duplicate FleetAPI reads, and adds native gateway uptime fallback and generator telemetry. See the [release notes and validation results](RELEASE-NOTES.md).
+**Version 2.6.1** restores available TEDAPI measurements on gateways that omit the legacy energy bus, including firmware 27.2.0, and accepts boolean grid-connection values. See the [release notes and validation results](RELEASE-NOTES.md).
 
 For shipped changes, see the [changelog](CHANGELOG.md). Test, CI and build history is recorded separately in [development and validation history](DEVELOPMENT-HISTORY.md).
 

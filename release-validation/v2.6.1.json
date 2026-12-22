@@ -1,0 +1,137 @@
+{
+  "schema": 1,
+  "version": "2.6.1",
+  "completedUtc": "2026-12-22T15:28:03.9828112Z",
+  "sourceBaseCommit": "c8d76f6024b2fe67e8e1989dafb2fd9b9858eeff",
+  "sourceFileHashEncoding": "UTF-8 without BOM, LF line endings",
+  "systemTextJson": "10.0.16",
+  "yamlDotNet": "18.1.2",
+  "validatedSourceFiles": [
+    {
+      "path": "TeslaPowerwallLibrary.Tests/LocalMsaBusTests.cs",
+      "sha256": "22E23786B06E36BCE8FEFB1B8337A1020021ECA72170C51C789B66DAF167BA1C"
+    },
+    {
+      "path": "TeslaPowerwallLibrary.Tests/TedapiTests.Pw2.cs",
+      "sha256": "7F0C94B89A221A2E472738AD7C5D770ADEEEBB4DC07F6A47AE7855EC852A66D5"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/LocalBatteryProjection.Msa.cs",
+      "sha256": "EAFC0871C1934C998D99AEDEBBAECE7D8296420FB936990E4E0DA715B67D075D"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/LocalEnergyBusTelemetry.cs",
+      "sha256": "FB9D5D94E57662385C06C472E403A8E75ECEAC29D0E112FB9B78DA170927629E"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/LocalMsaBusProjection.cs",
+      "sha256": "7B13449E5117929769F0104499E8A3F0ADAB37790271ABC4E1C0B52ED0C1CE2F"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/LocalQuerySignals.cs",
+      "sha256": "C5B17CC07575D8045345EF33E000AA78666E034F26A45AEAD39564EDD7882867"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/LocalSystemStatusProjection.cs",
+      "sha256": "193E046BE7C11DF1B4E7D6131F63DA3667BEC617EEC77E5D0C450B6288EBBC0D"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/LocalVitalsProjection.cs",
+      "sha256": "B09DFD8E024EBE14896DE1758DD5F0A719115B522BF66D60F4D2D8693029FCDF"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/Tedapi/PowerwallTedapiClient.cs",
+      "sha256": "13F84A6FEB2D31DB16C742D77EF54156EF950F4351043C5F330F337D0415A329"
+    },
+    {
+      "path": "TeslaPowerwallLibrary/TeslaPowerwallLibrary.csproj",
+      "sha256": "E2E9BD8071E95E74B9AFB67B9BA579AF9B733727857409E0145BB2B42AA19C05"
+    }
+  ],
+  "workstation": [
+    {
+      "framework": "net472",
+      "configuration": "Debug",
+      "passed": 639,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "C3E9C7D0112994970595B21298A6C744C9063AB3C173FF11EF8FF192293552F2"
+    },
+    {
+      "framework": "net472",
+      "configuration": "Release",
+      "passed": 639,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "050639A377BC736C4FE83A7108470B297AD1BBF63BA19404C65EBADB8ECE02BE"
+    },
+    {
+      "framework": "net10.0",
+      "configuration": "Debug",
+      "passed": 639,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "7875C96482511F019585ED515037DF7C074D63288A5EED2B8EE994480EDD255F"
+    },
+    {
+      "framework": "net10.0",
+      "configuration": "Release",
+      "passed": 639,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "DE7538FAAA21CB295E950C4763DDC177E7777EB10BE7D833618049DB6771CDCF"
+    }
+  ],
+  "companion": [
+    {
+      "suite": "console-net10",
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "17DCF6B5FCA2E529A1E11BCB139F8DEFD18D776E22B5EB3D5B381627D8EAF5AD"
+    },
+    {
+      "suite": "console-net472",
+      "passed": 51,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "4F60693772BDBF386B7055D5AB4D6B05426E1E4A55B42CD31CD54EB178BE695C"
+    },
+    {
+      "suite": "credentials",
+      "passed": 59,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "7B81918AA8364EB46E9609305DCA88C8A602426378C3D21423593F9140CF9602"
+    },
+    {
+      "suite": "desktop",
+      "passed": 126,
+      "failed": 0,
+      "skipped": 0,
+      "testReportSha256": "15EA5ADD0E87CB624DE5E17BFDA17E1BAE93C2D33438B8013C66F5BE1F549D8A"
+    }
+  ],
+  "processor": {
+    "runtime": "processor Mono",
+    "framework": "net472",
+    "configuration": "Debug",
+    "selectedPassed": 11,
+    "aggregatePassed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "scope": "Focused simulated TEDAPI responses including null energy bus, typed grid state, all three local envelopes and optional-query failure",
+    "testReportSha256": "167E1BA6C11ACED5445F56B7443F3C0E7A0E51097BC9F94E4D39AEED1C0BB614",
+    "testPackageSha256": "0A73CD71BED0A1BCB9D31F717AF33A38E6AAEC4510B84EB7843D43093AD21644",
+    "configurationPreserved": true,
+    "pairingsPreserved": true,
+    "temporaryInstanceRemoved": true,
+    "temporaryPackageRemoved": true,
+    "leaseReleased": true,
+    "cachedCatalogueEntryRetained": true,
+    "rebooted": false
+  },
+  "workstationPackageStaging": "Cake Verify passed including API compatibility and companion release assets",
+  "priorWorkstationAttempt": "One existing net472 synthetic token-cache concurrency case hit a Windows atomic file replacement error. Subsequent full Debug and Release suites passed.",
+  "liveGateway": "No local gateway was discoverable; firmware 27.2.0 validation was performed using representative simulated responses."
+}

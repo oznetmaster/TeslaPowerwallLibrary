@@ -32,7 +32,8 @@ internal static class LocalVitalsProjection
 						};
 					foreach (var signal in component.Signals ?? Array.Empty<LocalSignal> ())
 						if (!string.IsNullOrEmpty (signal.Name))
-							values[signal.Name!] = signal.BoolValue is bool flag ? flag : signal.TextValue is string text ? text : signal.Value;
+							values[signal.Name!] = signal.Name == "ISLAND_GridConnected" ? LocalMsaBusProjection.GridSignal (signal)
+								: signal.BoolValue is bool flag ? flag : signal.TextValue is string text ? text : signal.Value;
 					result[din + "/" + family.Key + "/" + index + "/" + component.SerialNumber] = values;
 					}
 			}

@@ -22,13 +22,13 @@
 		<Product>TeslaPowerwallLibrary</Product>
 		<Copyright>Copyright © 2026 Neil Colvin</Copyright>
 		<AssemblyVersion>2.0.0.0</AssemblyVersion>
-		<FileVersion>2.6.0.0</FileVersion>
+		<FileVersion>2.6.1.0</FileVersion>
 		<PackageId>TeslaPowerwallLibrary</PackageId>
-		<Version>2.6.0</Version>
+		<Version>2.6.1</Version>
 		<!-- Retain AssemblyVersion 2.0.0.0 for existing binary consumers. -->
 		<EnablePackageValidation>true</EnablePackageValidation>
-		<PackageValidationBaselineVersion>2.5.2</PackageValidationBaselineVersion>
-		<PackageReleaseNotes>Add local TEDAPI network diagnostics, authorized-client listing and signed revocation. Update System.Text.Json to 10.0.16. See RELEASE-NOTES.md.</PackageReleaseNotes>
+		<PackageValidationBaselineVersion>2.6.0</PackageValidationBaselineVersion>
+		<PackageReleaseNotes>Restore TEDAPI measurements when firmware omits the energy bus, normalize boolean grid state and update YamlDotNet to 18.1.2. See RELEASE-NOTES.md.</PackageReleaseNotes>
 		<Authors>Neil Colvin</Authors>
 		<PackageTags>tesla;powerwall;smart-home;iot;rest;api;nuget</PackageTags>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -89,7 +89,7 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
 		<PackageReference Include="System.Text.Json" Version="10.0.16" />
 		<PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="6.1.2" />
-		<PackageReference Include="YamlDotNet" Version="18.1.0" />
+		<PackageReference Include="YamlDotNet" Version="18.1.2" />
 	</ItemGroup>
 
 	<!-- Polyfills only for pre-.NET5 targets -->

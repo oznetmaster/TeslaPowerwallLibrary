@@ -17,6 +17,74 @@ namespace TeslaPowerwallLibrary.Tests;
 
 public sealed partial class TedapiTests
 	{
+	[TestCase (PowerwallLocalProtocol.Tedapi)]
+	[TestCase (PowerwallLocalProtocol.TedapiSigned)]
+	[TestCase (PowerwallLocalProtocol.TedapiBearer)]
+	public async Task MissingBusQueryRecoversVitalsUsingUnsignedVariables (PowerwallLocalProtocol protocol)
+		{
+		using RSA key = TestRsaKey.Create ();
+		int normal = 0, expanded = 0;
+		string? signature = null;
+		using var handler = new ScriptedHandler (async (request, _) =>
+			{
+			if (request.RequestUri!.AbsolutePath == "/api/login/Basic") return Text ("""{"token":"synthetic"}""");
+			if (request.RequestUri.AbsolutePath == "/tedapi/din") return Text (DIN);
+			var send = DecodeLegacyRequest (protocol, await request.Content!.ReadAsByteArrayAsync ()).Payload.Send;
+			bool extended = send.B.Value.Contains ("POD_nom_energy_remaining");
+			if (extended)
+				{
+				Assert.That (HexLower (send.Code.ToByteArray ()), Is.EqualTo (signature));
+				Assert.That (send.B.Value, Does.Contain ("ISLAND_GridConnected").And.Contain ("PVAC_PVCurrent_D").And.Contain ("METER_Y_CTC_InstReactivePower"));
+				expanded++;
+				}
+			else
+				{
+				if (send.B.Value != "{}") signature = HexLower (send.Code.ToByteArray ());
+				normal++;
+				}
+			return WrapLegacyResponse (protocol, new Legacy.MessageEnvelope { Payload = new Legacy.QueryType { Recv = new Legacy.PayloadString { Text = extended ? LocalMsaBusTests.Expanded : LocalMsaBusTests.MissingBus } } });
+			});
+		using var client = new PowerwallTedapiClient (new PowerwallOptions { Host = "powerwall.test", GatewayPassword = "label", Password = "customer", LocalProtocol = protocol, LocalSigningKey = key, CacheExpireSeconds = int.MaxValue }, handler);
+		await client.AuthenticateAsync ();
+		var telemetry = await client.GetDetailedTelemetryAsync ();
+		Assert.That (telemetry.EnergyBus!.Devices!.BatteryEnergy!.Single ().Energy!.RemainingWattHours, Is.Zero);
+		Assert.That (normal, Is.EqualTo (1));
+		Assert.That (expanded, Is.EqualTo (1));
+		await client.GetDetailedTelemetryAsync (force: true);
+		Assert.That (normal, Is.EqualTo (1), "Use the extended query directly once this gateway has answered it.");
+		Assert.That (expanded, Is.EqualTo (2));
+		string? result = await client.PollAsync ("/api/system_status/grid_status");
+		Assert.That (JsonSerializer.Deserialize<GridStatusResponse> (result!)!.GridStatus, Is.EqualTo ("SystemGridConnected"));
+		}
+
+	[Test]
+	public async Task MissingBusOptionalQueryFailureKeepsStandardReadAndBacksOff ()
+		{
+		int normal = 0, expanded = 0;
+		using var handler = new ScriptedHandler (async (request, _) =>
+			{
+			if (request.RequestUri!.AbsolutePath == "/tedapi/din") return Text (DIN);
+			var send = DecodeLegacyRequest (PowerwallLocalProtocol.Tedapi, await request.Content!.ReadAsByteArrayAsync ()).Payload.Send;
+			if (send.B.Value.Contains ("POD_nom_energy_remaining"))
+				{
+				expanded++;
+				return new System.Net.Http.HttpResponseMessage (System.Net.HttpStatusCode.BadRequest);
+				}
+			normal++;
+			return WrapLegacyResponse (PowerwallLocalProtocol.Tedapi, new Legacy.MessageEnvelope { Payload = new Legacy.QueryType { Recv = new Legacy.PayloadString { Text = LocalMsaBusTests.MissingBus } } });
+			});
+		using var client = new PowerwallTedapiClient (new PowerwallOptions { Host = "powerwall.test", GatewayPassword = "label", LocalProtocol = PowerwallLocalProtocol.Tedapi }, handler);
+		await client.AuthenticateAsync ();
+		for (int i = 0; i < 2; i++)
+			{
+			var telemetry = await client.GetDetailedTelemetryAsync (force: true);
+			Assert.That (telemetry.EnergyBus!.Devices, Is.Null);
+			Assert.That (telemetry.Control!.SystemStatus!.RemainingWattHours, Is.Zero);
+			}
+		Assert.That (normal, Is.EqualTo (2));
+		Assert.That (expanded, Is.EqualTo (1));
+		}
+
 	/// <summary>All local envelopes expose derated limits and identified PW2 counters through the public status API.</summary>
 	/// <param name="protocol">Selected local transport.</param>
 	[TestCase (PowerwallLocalProtocol.Tedapi), TestCase (PowerwallLocalProtocol.TedapiSigned), TestCase (PowerwallLocalProtocol.TedapiBearer)]

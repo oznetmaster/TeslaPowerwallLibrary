@@ -33,6 +33,8 @@ public sealed partial class PowerwallTedapiClient : PowerwallClientBase, IDispos
 	private readonly Stopwatch _clock = Stopwatch.StartNew ();
 	private readonly Dictionary<string, (object Value, double Time)> _cache = [];
 	private double _cooldownUntil;
+	private double _noBusRetryAt;
+	private bool _preferNoBusQuery;
 	private string? _din;
 	private string? _token;
 	private static readonly Dictionary<string, QueryDefinition> _queries = LoadQueries ("Queries.data");
@@ -159,6 +161,8 @@ public sealed partial class PowerwallTedapiClient : PowerwallClientBase, IDispos
 					_token = token;
 					_nativeToken = null;
 					_nativeStatusRetryAt = 0;
+					_noBusRetryAt = 0;
+					_preferNoBusQuery = false;
 					_gatewayUptime.Reset ();
 					_cache.Clear ();
 				});
@@ -255,38 +259,11 @@ public sealed partial class PowerwallTedapiClient : PowerwallClientBase, IDispos
 				return (T)cached.Value;
 				}
 			EnsureConnected ();
-			string? json;
-			if (_options.LocalQueryVersion == TedapiQueryVersion.June2026 || _queries2026.ContainsKey (name))
-				json = await ReadSignedQueryAsync (name, routedDin, cancellationToken).ConfigureAwait (false);
+			T value;
+			if (name == "device_controller_full" && typeof (T) == typeof (LocalTelemetry))
+				value = (T)(object)await ReadDetailedControllerAsync (cancellationToken).ConfigureAwait (false);
 			else
-				{
-				QueryDefinition query = _queries[name];
-				var envelope = Envelope ();
-				if (routedDin is not null)
-					{
-					envelope.Sender = new Legacy.Participant { Din = _din! };
-					envelope.Recipient = new Legacy.Participant { Din = routedDin };
-					}
-				envelope.Payload = new Legacy.QueryType
-					{
-					Send = new Legacy.PayloadQuerySend
-						{
-						Num = 2,
-						Payload = new Legacy.PayloadString { Value = 1, Text = query.Text },
-						Code = ByteString.CopyFrom (HexBytes (query.Code)),
-						B = new Legacy.StringValue { Value = query.Variables }
-						}
-					};
-				byte[] response = await ExchangeAsync (envelope, cancellationToken, routedDin).ConfigureAwait (false);
-				Legacy.MessageEnvelope answer = BareEnvelope ? Legacy.MessageEnvelope.Parser.ParseFrom (response)
-					: Legacy.Message.Parser.ParseFrom (response).Message_;
-				json = answer?.Payload?.Recv?.Text;
-				}
-			if (string.IsNullOrWhiteSpace (json))
-				{
-				throw new PowerwallConnectionException ("The gateway returned no TEDAPI query data.");
-				}
-			T value = JsonHelper.Deserialize<T> (json!) ?? throw new PowerwallConnectionException ("The gateway returned null TEDAPI query data.");
+				value = await ReadQueryPayloadAsync<T> (name, routedDin, cancellationToken).ConfigureAwait (false);
 			_cache[cacheKey] = (value, _clock.Elapsed.TotalSeconds);
 			return value;
 			}
@@ -300,6 +277,85 @@ public sealed partial class PowerwallTedapiClient : PowerwallClientBase, IDispos
 			}
 		}
 
+
+	private async Task<T> ReadQueryPayloadAsync<T> (string name, string? routedDin, CancellationToken cancellationToken) where T : class
+		{
+		string? json;
+		if (_options.LocalQueryVersion == TedapiQueryVersion.June2026 || _queries2026.ContainsKey (name))
+			json = await ReadSignedQueryAsync (name, routedDin, cancellationToken).ConfigureAwait (false);
+		else
+			{
+			QueryDefinition query = _queries[name];
+			var envelope = Envelope ();
+			if (routedDin is not null)
+				{
+				envelope.Sender = new Legacy.Participant { Din = _din! };
+				envelope.Recipient = new Legacy.Participant { Din = routedDin };
+				}
+			envelope.Payload = new Legacy.QueryType
+				{
+				Send = new Legacy.PayloadQuerySend
+				{
+				Num = 2,
+				Payload = new Legacy.PayloadString { Value = 1, Text = query.Text },
+				Code = ByteString.CopyFrom (HexBytes (query.Code)),
+				B = new Legacy.StringValue { Value = query.Variables }
+				}
+				};
+			byte[] response = await ExchangeAsync (envelope, cancellationToken, routedDin).ConfigureAwait (false);
+			Legacy.MessageEnvelope answer = BareEnvelope ? Legacy.MessageEnvelope.Parser.ParseFrom (response)
+				: Legacy.Message.Parser.ParseFrom (response).Message_;
+			json = answer?.Payload?.Recv?.Text;
+			}
+		if (string.IsNullOrWhiteSpace (json))
+			{
+			throw new PowerwallConnectionException ("The gateway returned no TEDAPI query data.");
+			}
+		return JsonHelper.Deserialize<T> (json!) ?? throw new PowerwallConnectionException ("The gateway returned null TEDAPI query data.");
+		}
+
+	private async Task<LocalTelemetry> ReadDetailedControllerAsync (CancellationToken token)
+		{
+		// June 2026 queries have inline vendor-signed selections and cannot be extended.
+		bool canExtend = _options.LocalQueryVersion == TedapiQueryVersion.June2024;
+		if (canExtend && _preferNoBusQuery)
+			{
+			LocalTelemetry? expanded = await TryReadNoBusAsync (token).ConfigureAwait (false);
+			if (expanded is not null)
+				return LocalMsaBusProjection.Restore (expanded);
+			}
+		LocalTelemetry telemetry = await ReadQueryPayloadAsync<LocalTelemetry> ("device_controller_full", null, token).ConfigureAwait (false);
+		if (canExtend && telemetry.EnergyBus is { Devices: null } && _clock.Elapsed.TotalSeconds >= _noBusRetryAt)
+			{
+			LocalTelemetry? expanded = await TryReadNoBusAsync (token).ConfigureAwait (false);
+			if (expanded is not null)
+				telemetry = expanded;
+			}
+		return LocalMsaBusProjection.Restore (telemetry);
+		}
+
+	private async Task<LocalTelemetry?> TryReadNoBusAsync (CancellationToken token)
+		{
+		try
+			{
+			LocalTelemetry expanded = await ReadQueryPayloadAsync<LocalTelemetry> ("device_controller_no_bus", null, token).ConfigureAwait (false);
+			if (expanded.EnergyBus?.Devices is not null || expanded.EnergyBus is not null &&
+				expanded.Components?.TryGetValue ("msa", out var msa) == true && msa.Count > 0)
+				{
+				_preferNoBusQuery = expanded.EnergyBus.Devices is null;
+				return expanded;
+				}
+			}
+		catch (Exception error) when (!token.IsCancellationRequested && error is not LocalAuthenticationException &&
+			error is PowerwallConnectionException or HttpRequestException or OperationCanceledException or System.Text.Json.JsonException or InvalidProtocolBufferException)
+			{
+			// The optional signal query can be rejected independently of a usable standard read.
+			// Keep any real gateway cooldown and retry the expanded query after five minutes.
+			}
+		_preferNoBusQuery = false;
+		_noBusRetryAt = _clock.Elapsed.TotalSeconds + 300;
+		return null;
+		}
 
 	/// <summary>Reads non-secret operating configuration directly from the gateway.</summary>
 	/// <param name="force">Bypasses the cache but never bypasses gateway backoff.</param>
@@ -550,12 +606,17 @@ public sealed partial class PowerwallTedapiClient : PowerwallClientBase, IDispos
 			var snapshot = await GetDeviceSnapshotAsync (force, cancellationToken).ConfigureAwait (false);
 			return JsonHelper.Serialize (LocalSystemStatusProjection.Create (telemetry, snapshot));
 			}
+		if (api == "/api/system_status/grid_status")
+			{
+			string? state = LocalMsaBusProjection.GridStatus (telemetry);
+			if (state is null && telemetry.EnergyBus is { Devices: null })
+				state = LocalMsaBusProjection.GridStatus (await GetDetailedTelemetryAsync (force, cancellationToken).ConfigureAwait (false));
+			return state is null ? null : JsonHelper.Serialize (new GridStatusResponse { GridStatus = state });
+			}
 		object? result = api switch
 			{
 				"/api/system_status/soe" => energy?.FullCapacityWattHours > 0 && energy.RemainingWattHours.HasValue
 					? new StateOfEnergy { Percentage = energy.RemainingWattHours.Value / energy.FullCapacityWattHours.Value * 100 } : null,
-				"/api/system_status/grid_status" => telemetry.Control?.Islanding?.ContactorClosed is bool connected
-					? new GridStatusResponse { GridStatus = connected ? "SystemGridConnected" : "SystemIslandedActive" } : null,
 				_ => throw new PowerwallNotSupportedException ("This TEDAPI endpoint is not implemented: " + api)
 				};
 		return result is null ? null : JsonHelper.Serialize (result);
@@ -616,6 +677,8 @@ public sealed partial class PowerwallTedapiClient : PowerwallClientBase, IDispos
 		_token = null;
 		_nativeToken = null;
 		_nativeStatusRetryAt = 0;
+		_noBusRetryAt = 0;
+		_preferNoBusQuery = false;
 		_gatewayUptime.Reset ();
 		_cache.Clear ();
 		}
@@ -635,9 +698,12 @@ public sealed partial class PowerwallTedapiClient : PowerwallClientBase, IDispos
 			"TeslaPowerwallLibrary.Tedapi.Protocol." + resource)!;
 		using var reader = new StreamReader (stream);
 		var queries = JsonHelper.Deserialize<Dictionary<string, QueryDefinition>> (reader.ReadToEnd ())!;
-		return resource == "Queries.data"
-			? queries.ToDictionary (entry => entry.Key, entry => WithAdditionalSignals (entry.Key, entry.Value), StringComparer.Ordinal)
-			: queries;
+		if (resource == "Queries.data")
+			{
+			queries = queries.ToDictionary (entry => entry.Key, entry => WithAdditionalSignals (entry.Key, entry.Value), StringComparer.Ordinal);
+			queries["device_controller_no_bus"] = WithAdditionalSignals ("device_controller_no_bus", queries["device_controller_full"]);
+			}
+		return queries;
 		}
 
 	/// <summary>Issues one June 2026 vendor-signed query through the selected local transport.</summary>

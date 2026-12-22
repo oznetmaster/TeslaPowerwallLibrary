@@ -41,7 +41,7 @@ internal static class LocalSystemStatusProjection
 			InverterNominalUsablePower = reportedUsable,
 			AvailableBlocks = telemetry.Control?.BatteryBlocks?.Count,
 			BatteryBlocks = snapshot.Batteries,
-			SystemIslandState = telemetry.Control?.Islanding?.ContactorClosed is bool closed ? closed ? "SystemGridConnected" : "SystemIslandedActive" : null
+			SystemIslandState = LocalMsaBusProjection.GridStatus (telemetry) ?? LocalMsaBusProjection.GridStatus (snapshot.Controller)
 			};
 		}
 
